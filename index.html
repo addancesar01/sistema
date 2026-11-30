@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventa - Gerenciador de Eventos</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <header class="topo">
+        <h2>✦ Eventa</h2>
+
+        <nav>
+            <a href="#inicio">Início</a>
+            <a href="#cadastro">Cadastrar</a>
+            <a href="#eventos">Eventos</a>
+        </nav>
+    </header>
+
+    <main class="container" id="inicio">
+
+        <section class="apresentacao">
+            <div>
+                <p class="etiqueta">ORGANIZE SEUS MOMENTOS</p>
+
+                <h1>Seus eventos,<br>
+                    <span>em um só lugar.</span>
+                </h1>
+
+                <p class="subtitulo">
+                    Planeje, acompanhe e conclua suas atividades
+                    com facilidade.
+                </p>
+
+                <a href="#cadastro" class="botao">+ Novo evento</a>
+            </div>
+
+            <div class="ilustracao">
+                <div class="calendario">
+                    <div class="cal-topo"></div>
+                    <div class="cal-data">30</div>
+                    <div class="cal-linhas">
+                        <i></i><i></i><i></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="indicadores">
+            <article class="indicador">
+                <div class="icone roxo">▦</div>
+                <div>
+                    <p>Total de eventos</p>
+                    <strong id="totalEventos">0</strong>
+                </div>
+            </article>
+
+            <article class="indicador">
+                <div class="icone verde">✓</div>
+                <div>
+                    <p>Realizados</p>
+                    <strong id="eventosRealizados">0</strong>
+                </div>
+            </article>
+
+            <article class="indicador">
+                <div class="icone laranja">◷</div>
+                <div>
+                    <p>Pendentes</p>
+                    <strong id="eventosPendentes">0</strong>
+                </div>
+            </article>
+        </section>
+
+        <section class="conteudo">
+
+            <section class="painel" id="cadastro">
+                <p class="etiqueta">VAMOS PLANEJAR</p>
+                <h2>Cadastrar evento</h2>
+
+                <form id="formEvento">
+
+                    <div class="campo">
+                        <label for="nomeEvento">Nome do evento</label>
+                        <input
+                            type="text"
+                            id="nomeEvento"
+                            placeholder="Ex.: Workshop de programação"
+                            required
+                        >
+                    </div>
+
+                    <div class="campo">
+                        <label for="categoriaEvento">Categoria</label>
+                        <select id="categoriaEvento" required>
+                            <option value="">Selecione uma categoria</option>
+                            <option>Curso</option>
+                            <option>Workshop</option>
+                            <option>Palestra</option>
+                            <option>Outro</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="dataEvento">Data do evento</label>
+                        <input type="date" id="dataEvento" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="descricaoEvento">Descrição</label>
+                        <textarea
+                            id="descricaoEvento"
+                            placeholder="Descreva o evento..."
+                            required
+                        ></textarea>
+                    </div>
+
+                    <p id="mensagem"></p>
+
+                    <button type="submit" class="botao botao-largo">
+                        Cadastrar evento →
+                    </button>
+                </form>
+            </section>
+
+            <section class="painel" id="eventos">
+                <p class="etiqueta">SUA AGENDA</p>
+                <h2>Meus eventos</h2>
+
+                <div class="filtros">
+                    <div class="campo">
+                        <label for="filtroCategoria">Categoria</label>
+                        <select id="filtroCategoria">
+                            <option value="Todas">Todas</option>
+                            <option>Curso</option>
+                            <option>Workshop</option>
+                            <option>Palestra</option>
+                            <option>Outro</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="filtroSituacao">Situação</label>
+                        <select id="filtroSituacao">
+                            <option value="Todos">Todas</option>
+                            <option value="Pendente">Pendentes</option>
+                            <option value="Realizado">Realizados</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="listaEventos"></div>
+
+                <p id="avisoVazio" class="aviso-vazio" hidden>
+                    Nenhum evento encontrado.
+                </p>
+            </section>
+
+        </section>
+    </main>
+
+    <footer>
+        <h3>✦ Eventa</h3>
+        <p>Projeto acadêmico - Desenvolvimento Web</p>
+        <p>Integrantes: ______________________________</p>
+    </footer>
+
+</body>
+</html>
